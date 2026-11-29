@@ -19,7 +19,7 @@ import org.springframework.web.bind.annotation.RestController;
 import com.christ.clinics.domain.Doctor;
 import com.christ.clinics.service.DoctorService;
 
-@RestController 
+// @RestController 
 @RequestMapping ("/api/doctors")
 public class DoctorController {
     
