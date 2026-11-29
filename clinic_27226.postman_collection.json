@@ -1,0 +1,499 @@
+{
+  "info": {
+    "name": "Clinic Quiz",
+    "description": "Seed data + Parts A, B, C and Bonus endpoints for the Spring Data JPA quiz",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080" },
+    { "key": "doctorId", "value": "" },
+    { "key": "doctor2Id", "value": "" },
+    { "key": "patientId", "value": "" },
+    { "key": "specCardioId", "value": "" },
+    { "key": "specPediaId", "value": "" },
+    { "key": "specDermaId", "value": "" },
+    { "key": "specNeuroId", "value": "" },
+    { "key": "office101Id", "value": "" },
+    { "key": "office102Id", "value": "" },
+    { "key": "office103Id", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "0 - Seed",
+      "item": [
+        {
+          "name": "Specialization - Cardiology",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"specializationName\": \"Cardiology\"\n}"
+            },
+            "url": "{{baseUrl}}/api/specializations/save"
+          }
+        },
+        {
+          "name": "Specialization - Pediatrics",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"specializationName\": \"Pediatrics\"\n}"
+            },
+            "url": "{{baseUrl}}/api/specializations/save"
+          }
+        },
+        {
+          "name": "Specialization - Dermatology",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"specializationName\": \"Dermatology\"\n}"
+            },
+            "url": "{{baseUrl}}/api/specializations/save"
+          }
+        },
+        {
+          "name": "Specialization - Neurology (unused)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"specializationName\": \"Neurology\"\n}"
+            },
+            "url": "{{baseUrl}}/api/specializations/save"
+          }
+        },
+        {
+          "name": "Office - 101",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"officeName\": \"Main Wing\",\n  \"officeNumber\": 101\n}"
+            },
+            "url": "{{baseUrl}}/api/offices/save"
+          }
+        },
+        {
+          "name": "Office - 102",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"officeName\": \"East Wing\",\n  \"officeNumber\": 102\n}"
+            },
+            "url": "{{baseUrl}}/api/offices/save"
+          }
+        },
+        {
+          "name": "Office - 103",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"officeName\": \"West Wing\",\n  \"officeNumber\": 103\n}"
+            },
+            "url": "{{baseUrl}}/api/offices/save"
+          }
+        },
+        {
+          "name": "Doctor 1 - with office 101 (2 specializations)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstName\": \"Alice\",\n  \"lastName\": \"Mugisha\",\n  \"dateOfBirth\": \"1980-05-12\",\n  \"office\": { \"officeId\": \"{{office101Id}}\" }\n}"
+            },
+            "url": "{{baseUrl}}/api/doctors/save"
+          }
+        },
+        {
+          "name": "Doctor 2 - with office 102",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstName\": \"Jean\",\n  \"lastName\": \"Habimana\",\n  \"dateOfBirth\": \"1975-03-20\",\n  \"office\": { \"officeId\": \"{{office102Id}}\" }\n}"
+            },
+            "url": "{{baseUrl}}/api/doctors/save"
+          }
+        },
+        {
+          "name": "Doctor 3 - NO office",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstName\": \"Paul\",\n  \"lastName\": \"Nkurunziza\",\n  \"dateOfBirth\": \"1988-11-01\"\n}"
+            },
+            "url": "{{baseUrl}}/api/doctors/save"
+          }
+        },
+        {
+          "name": "Link Doctor1 - Cardiology",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/doctors/{{doctorId}}/specializations/{{specCardioId}}"
+          }
+        },
+        {
+          "name": "Link Doctor1 - Pediatrics (second spec)",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/doctors/{{doctorId}}/specializations/{{specPediaId}}"
+          }
+        },
+        {
+          "name": "Link Doctor2 - Dermatology",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/doctors/{{doctor2Id}}/specializations/{{specDermaId}}"
+          }
+        },
+        {
+          "name": "Patient 1 - Uwase",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ssn\": \"P001\",\n  \"firstName\": \"Aline\",\n  \"lastName\": \"Uwase\",\n  \"dateOfBirth\": \"1995-01-15\"\n}"
+            },
+            "url": "{{baseUrl}}/api/patients/save"
+          }
+        },
+        {
+          "name": "Patient 2 - Uwase",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ssn\": \"P002\",\n  \"firstName\": \"Claudine\",\n  \"lastName\": \"Uwase\",\n  \"dateOfBirth\": \"1992-07-22\"\n}"
+            },
+            "url": "{{baseUrl}}/api/patients/save"
+          }
+        },
+        {
+          "name": "Patient 3",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ssn\": \"P003\",\n  \"firstName\": \"Eric\",\n  \"lastName\": \"Bizimana\",\n  \"dateOfBirth\": \"1988-04-10\"\n}"
+            },
+            "url": "{{baseUrl}}/api/patients/save"
+          }
+        },
+        {
+          "name": "Patient 4",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ssn\": \"P004\",\n  \"firstName\": \"Diane\",\n  \"lastName\": \"Mukamana\",\n  \"dateOfBirth\": \"2000-09-05\"\n}"
+            },
+            "url": "{{baseUrl}}/api/patients/save"
+          }
+        },
+        {
+          "name": "Patient 5",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ssn\": \"P005\",\n  \"firstName\": \"Kevin\",\n  \"lastName\": \"Rukundo\",\n  \"dateOfBirth\": \"1998-12-30\"\n}"
+            },
+            "url": "{{baseUrl}}/api/patients/save"
+          }
+        },
+        {
+          "name": "Appt 1 - SCHEDULED Oct 5 Alice",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"appointmentDate\": \"2026-10-05\",\n  \"reason\": \"Checkup\",\n  \"status\": \"SCHEDULED\"\n}"
+            },
+            "url": "{{baseUrl}}/api/appointments/save?ssn=P001&doctorFirstName=Alice&doctorLastName=Mugisha"
+          }
+        },
+        {
+          "name": "Appt 2 - CONFIRMED Oct 10 Alice",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"appointmentDate\": \"2026-10-10\",\n  \"reason\": \"Follow-up\",\n  \"status\": \"CONFIRMED\"\n}"
+            },
+            "url": "{{baseUrl}}/api/appointments/save?ssn=P001&doctorFirstName=Alice&doctorLastName=Mugisha"
+          }
+        },
+        {
+          "name": "Appt 3 - COMPLETED Oct 12 Alice (patient 1 has 3+)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"appointmentDate\": \"2026-10-12\",\n  \"reason\": \"Results\",\n  \"status\": \"COMPLETED\"\n}"
+            },
+            "url": "{{baseUrl}}/api/appointments/save?ssn=P001&doctorFirstName=Alice&doctorLastName=Mugisha"
+          }
+        },
+        {
+          "name": "Appt 4 - CANCELLED Oct 15 Jean",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"appointmentDate\": \"2026-10-15\",\n  \"reason\": \"Sick\",\n  \"status\": \"CANCELLED\"\n}"
+            },
+            "url": "{{baseUrl}}/api/appointments/save?ssn=P002&doctorFirstName=Jean&doctorLastName=Habimana"
+          }
+        },
+        {
+          "name": "Appt 5 - SCHEDULED Oct 20 Jean (same day as 6 - seed BEFORE A4, or use CANCELLED for one)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"appointmentDate\": \"2026-10-20\",\n  \"reason\": \"Consult\",\n  \"status\": \"SCHEDULED\"\n}"
+            },
+            "url": "{{baseUrl}}/api/appointments/save?ssn=P003&doctorFirstName=Jean&doctorLastName=Habimana"
+          }
+        },
+        {
+          "name": "Appt 6 - CONFIRMED Oct 20 Jean (2nd same date - seed before A4)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"appointmentDate\": \"2026-10-20\",\n  \"reason\": \"Second visit\",\n  \"status\": \"CONFIRMED\"\n}"
+            },
+            "url": "{{baseUrl}}/api/appointments/save?ssn=P004&doctorFirstName=Jean&doctorLastName=Habimana"
+          }
+        },
+        {
+          "name": "Appt 7 - SCHEDULED Nov 2 Alice",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"appointmentDate\": \"2026-11-02\",\n  \"reason\": \"Heart\",\n  \"status\": \"SCHEDULED\"\n}"
+            },
+            "url": "{{baseUrl}}/api/appointments/save?ssn=P002&doctorFirstName=Alice&doctorLastName=Mugisha"
+          }
+        },
+        {
+          "name": "Appt 8 - COMPLETED Nov 5 Jean",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"appointmentDate\": \"2026-11-05\",\n  \"reason\": \"Skin\",\n  \"status\": \"COMPLETED\"\n}"
+            },
+            "url": "{{baseUrl}}/api/appointments/save?ssn=P005&doctorFirstName=Jean&doctorLastName=Habimana"
+          }
+        },
+        {
+          "name": "Appt 9 - CANCELLED Nov 10 Paul (no office)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"appointmentDate\": \"2026-11-10\",\n  \"reason\": \"Walk-in\",\n  \"status\": \"CANCELLED\"\n}"
+            },
+            "url": "{{baseUrl}}/api/appointments/save?ssn=P003&doctorFirstName=Paul&doctorLastName=Nkurunziza"
+          }
+        },
+        {
+          "name": "Appt 10 - CONFIRMED Nov 15 Alice",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"appointmentDate\": \"2026-11-15\",\n  \"reason\": \"Review\",\n  \"status\": \"CONFIRMED\"\n}"
+            },
+            "url": "{{baseUrl}}/api/appointments/save?ssn=P004&doctorFirstName=Alice&doctorLastName=Mugisha"
+          }
+        },
+        {
+          "name": "GET all specializations (copy IDs)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/specializations"
+          }
+        },
+        {
+          "name": "GET all offices (copy IDs)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/offices"
+          }
+        },
+        {
+          "name": "GET all doctors (copy IDs)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/doctors"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Part A - Derived",
+      "item": [
+        {
+          "name": "A1 - Patients by last name",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/patients/by-last-name?lastName=uwase"
+          }
+        },
+        {
+          "name": "A2 - Appointments by status",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/appointments/by-status?status=SCHEDULED"
+          }
+        },
+        {
+          "name": "A3 - Appointments between dates",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/appointments/between?start=2026-10-01&end=2026-10-31"
+          }
+        },
+        {
+          "name": "A4 - Double booking (expect 409)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"appointmentDate\": \"2026-10-05\",\n  \"reason\": \"Conflict test\",\n  \"status\": \"SCHEDULED\"\n}"
+            },
+            "url": "{{baseUrl}}/api/appointments/save?ssn=P005&doctorFirstName=Alice&doctorLastName=Mugisha"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Part B - JPQL Joins",
+      "item": [
+        {
+          "name": "B1 - Doctors by specialization",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/doctors/by-specialization?name=cardiology"
+          }
+        },
+        {
+          "name": "B2 - Doctors without office",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/doctors/without-office"
+          }
+        },
+        {
+          "name": "B3 - Unused specializations",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/specializations/unused"
+          }
+        },
+        {
+          "name": "B4 - Patients of a doctor",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/patients/of-doctor/{{doctorId}}"
+          }
+        },
+        {
+          "name": "B4 - Doctor not found (404)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/patients/of-doctor/00000000-0000-0000-0000-000000000000"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Part C - Aggregates",
+      "item": [
+        {
+          "name": "C1 - Stats by status",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/appointments/stats/by-status"
+          }
+        },
+        {
+          "name": "C2 - Frequent patients",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/patients/frequent?min=3"
+          }
+        },
+        {
+          "name": "C3 - Busiest office",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/offices/busiest"
+          }
+        },
+        {
+          "name": "C4 - Cancel day",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/api/appointments/cancel-day?doctorId={{doctorId}}&date=2026-10-20"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Bonus",
+      "item": [
+        {
+          "name": "Page appointments",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/appointments/page?page=0&size=5&sort=appointmentDate,desc"
+          }
+        },
+        {
+          "name": "Delete cancelled before",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/appointments/cancelled-before?date=2026-10-15"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,275 @@
+{
+  "info": {
+    "name": "Kigali Clinic - Quiz 2",
+    "description": "Quiz 2 : A1-A4, B1-B3, C1-C4, D1-D4 + bonus. Un request par requirement, nomme par son ID.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080" },
+    { "key": "doctorId", "value": "" },
+    { "key": "doctor2Id", "value": "" },
+    { "key": "specDermaId", "value": "" },
+    { "key": "specNeuroId", "value": "" },
+    { "key": "office104Id", "value": "" },
+    { "key": "patientSsn", "value": "1199880012345" },
+    { "key": "appointmentId", "value": "" },
+    { "key": "completedAppointmentId", "value": "" },
+    { "key": "prescriptionId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Quiz 2",
+      "item": [
+        {
+          "name": "Seed - Office 104 (free office)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"officeName\": \"North Wing\",\n  \"officeNumber\": 104\n}" },
+            "url": { "raw": "{{baseUrl}}/api/offices/save", "host": ["{{baseUrl}}"], "path": ["api", "offices", "save"] }
+          }
+        },
+        {
+          "name": "Seed - Patient 5",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"ssn\": \"1199880012345\",\n  \"firstName\": \"Josiane\",\n  \"lastName\": \"Uwase\",\n  \"dateOfBirth\": \"1996-03-08\"\n}" },
+            "url": { "raw": "{{baseUrl}}/api/patients/save", "host": ["{{baseUrl}}"], "path": ["api", "patients", "save"] }
+          }
+        },
+        {
+          "name": "Seed - Appointment for the patient (appointmentId)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"appointmentDate\": \"2026-10-20\",\n  \"reason\": \"Control\",\n  \"status\": \"SCHEDULED\"\n}" },
+            "url": { "raw": "{{baseUrl}}/api/appointments/save?ssn={{patientSsn}}&doctorFirstName=Alice&doctorLastName=Mugisha", "host": ["{{baseUrl}}"], "path": ["api", "appointments", "save"] }
+          }
+        },
+        {
+          "name": "Seed - Appointment 2026-10-22",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"appointmentDate\": \"2026-10-22\",\n  \"reason\": \"Wound care\",\n  \"status\": \"CONFIRMED\"\n}" },
+            "url": { "raw": "{{baseUrl}}/api/appointments/save?ssn={{patientSsn}}&doctorFirstName=Alice&doctorLastName=Mugisha", "host": ["{{baseUrl}}"], "path": ["api", "appointments", "save"] }
+          }
+        },
+        {
+          "name": "A1",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/api/doctors/{{doctorId}}/specializations/{{specDermaId}}", "host": ["{{baseUrl}}"], "path": ["api", "doctors", "{{doctorId}}", "specializations", "{{specDermaId}}"] }
+          }
+        },
+        {
+          "name": "A1 - error (409 already has it)",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/api/doctors/{{doctorId}}/specializations/{{specDermaId}}", "host": ["{{baseUrl}}"], "path": ["api", "doctors", "{{doctorId}}", "specializations", "{{specDermaId}}"] }
+          }
+        },
+        {
+          "name": "A2",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/api/doctors/{{doctorId}}/specializations/{{specDermaId}}", "host": ["{{baseUrl}}"], "path": ["api", "doctors", "{{doctorId}}", "specializations", "{{specDermaId}}"] }
+          }
+        },
+        {
+          "name": "A3",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/api/offices/free", "host": ["{{baseUrl}}"], "path": ["api", "offices", "free"] }
+          }
+        },
+        {
+          "name": "A4",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/api/doctors/{{doctorId}}/office?officeNumber=104", "host": ["{{baseUrl}}"], "path": ["api", "doctors", "{{doctorId}}", "office"], "query": [{ "key": "officeNumber", "value": "104" }] }
+          }
+        },
+        {
+          "name": "A4 - error (409 office taken)",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/api/doctors/{{doctor2Id}}/office?officeNumber=104", "host": ["{{baseUrl}}"], "path": ["api", "doctors", "{{doctor2Id}}", "office"], "query": [{ "key": "officeNumber", "value": "104" }] }
+          }
+        },
+        {
+          "name": "B1",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"appointmentDate\": \"2026-10-27\",\n  \"reason\": \"New consultation\",\n  \"status\": \"COMPLETED\"\n}" },
+            "url": { "raw": "{{baseUrl}}/api/appointments/save?ssn={{patientSsn}}&doctorFirstName=Alice&doctorLastName=Mugisha", "host": ["{{baseUrl}}"], "path": ["api", "appointments", "save"] }
+          }
+        },
+        {
+          "name": "B1 - error (400 past date)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"appointmentDate\": \"2026-01-05\",\n  \"reason\": \"Too late\",\n  \"status\": \"SCHEDULED\"\n}" },
+            "url": { "raw": "{{baseUrl}}/api/appointments/save?ssn={{patientSsn}}&doctorFirstName=Alice&doctorLastName=Mugisha", "host": ["{{baseUrl}}"], "path": ["api", "appointments", "save"] }
+          }
+        },
+        {
+          "name": "B2",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/api/appointments/{{appointmentId}}/status?status=CONFIRMED", "host": ["{{baseUrl}}"], "path": ["api", "appointments", "{{appointmentId}}", "status"], "query": [{ "key": "status", "value": "CONFIRMED" }] }
+          }
+        },
+        {
+          "name": "B2 - error (400 COMPLETED to SCHEDULED)",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/api/appointments/{{completedAppointmentId}}/status?status=SCHEDULED", "host": ["{{baseUrl}}"], "path": ["api", "appointments", "{{completedAppointmentId}}", "status"], "query": [{ "key": "status", "value": "SCHEDULED" }] }
+          }
+        },
+        {
+          "name": "B3",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/api/appointments/{{appointmentId}}/reschedule?newDate=2026-10-30", "host": ["{{baseUrl}}"], "path": ["api", "appointments", "{{appointmentId}}", "reschedule"], "query": [{ "key": "newDate", "value": "2026-10-30" }] }
+          }
+        },
+        {
+          "name": "B3 - error (409 doctor booked)",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/api/appointments/{{appointmentId}}/reschedule?newDate=2026-10-22", "host": ["{{baseUrl}}"], "path": ["api", "appointments", "{{appointmentId}}", "reschedule"], "query": [{ "key": "newDate", "value": "2026-10-22" }] }
+          }
+        },   
+        {
+          "name": "C1",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"medicineName\": \"Amoxicillin\",\n  \"dosage\": \"1 tablet, 3 times a day\",\n  \"durationDays\": 7\n}" },
+            "url": { "raw": "{{baseUrl}}/api/prescriptions/save?appointmentId={{completedAppointmentId}}", "host": ["{{baseUrl}}"], "path": ["api", "prescriptions", "save"], "query": [{ "key": "appointmentId", "value": "{{completedAppointmentId}}" }] }
+          }
+        },
+        {
+          "name": "C1 - error (400 not COMPLETED)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"medicineName\": \"Paracetamol\",\n  \"dosage\": \"1 tablet, 2 times a day\",\n  \"durationDays\": 5\n}" },
+            "url": { "raw": "{{baseUrl}}/api/prescriptions/save?appointmentId={{appointmentId}}", "host": ["{{baseUrl}}"], "path": ["api", "prescriptions", "save"], "query": [{ "key": "appointmentId", "value": "{{appointmentId}}" }] }
+          }
+        },
+        {
+          "name": "C2",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/api/prescriptions/appointment/{{completedAppointmentId}}", "host": ["{{baseUrl}}"], "path": ["api", "prescriptions", "appointment", "{{completedAppointmentId}}"] }
+          }
+        },
+        {
+          "name": "C3",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/api/prescriptions/patient/{{patientSsn}}", "host": ["{{baseUrl}}"], "path": ["api", "prescriptions", "patient", "{{patientSsn}}"] }
+          }
+        },
+        {
+          "name": "C4a - update",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"medicineName\": \"Amoxicillin 500\",\n  \"dosage\": \"1 capsule, 2 times a day\",\n  \"durationDays\": 10\n}" },
+            "url": { "raw": "{{baseUrl}}/api/prescriptions/update/{{prescriptionId}}", "host": ["{{baseUrl}}"], "path": ["api", "prescriptions", "update", "{{prescriptionId}}"] }
+          }
+        },
+        {
+          "name": "C4b - protected appointment delete (409)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/api/appointments/{{completedAppointmentId}}", "host": ["{{baseUrl}}"], "path": ["api", "appointments", "{{completedAppointmentId}}"] }
+          }
+        },
+        {
+          "name": "C4c - delete prescription",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/api/prescriptions/delete/{{prescriptionId}}", "host": ["{{baseUrl}}"], "path": ["api", "prescriptions", "delete", "{{prescriptionId}}"] }
+          }
+        },
+        {
+          "name": "D1",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/api/doctors/{{doctorId}}/agenda?date=2026-10-20", "host": ["{{baseUrl}}"], "path": ["api", "doctors", "{{doctorId}}", "agenda"], "query": [{ "key": "date", "value": "2026-10-20" }] }
+          }
+        },
+        {
+          "name": "D1 - error (404 unknown doctor)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/api/doctors/00000000-0000-0000-0000-000000000000/agenda?date=2026-10-20", "host": ["{{baseUrl}}"], "path": ["api", "doctors", "00000000-0000-0000-0000-000000000000", "agenda"], "query": [{ "key": "date", "value": "2026-10-20" }] }
+          }
+        },
+        {
+          "name": "D2",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/api/patients/{{patientSsn}}/upcoming", "host": ["{{baseUrl}}"], "path": ["api", "patients", "{{patientSsn}}", "upcoming"] }
+          }
+        },
+        {
+          "name": "D3",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/api/doctors/search?name=gis", "host": ["{{baseUrl}}"], "path": ["api", "doctors", "search"], "query": [{ "key": "name", "value": "gis" }] }
+          }
+        },
+        {
+          "name": "D4",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/api/dashboard/summary", "host": ["{{baseUrl}}"], "path": ["api", "dashboard", "summary"] }
+          }
+        },
+        {
+          "name": "BONUS1 - top medicines",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/api/prescriptions/stats/top-medicines", "host": ["{{baseUrl}}"], "path": ["api", "prescriptions", "stats", "top-medicines"] }
+          }
+        },
+        {
+          "name": "BONUS2 - doctor workload",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/api/doctors/workload?start=2026-10-01&end=2026-10-31", "host": ["{{baseUrl}}"], "path": ["api", "doctors", "workload"], "query": [{ "key": "start", "value": "2026-10-01" }, { "key": "end", "value": "2026-10-31" }] }
+          }
+        }
+      ]
+    }
+  ]
+}
